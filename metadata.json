@@ -1,0 +1,7 @@
+{
+  "name": "CHV Triage & Outbreak Dashboard",
+  "description": "Mobile-first diagnostic platform for Community Health Volunteers to detect malaria, pneumonia, and malnutrition using AI and real-time Firebase syncing.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

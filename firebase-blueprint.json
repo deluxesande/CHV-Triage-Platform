@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the platform (CHV or MoH official).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "chv",
+            "moh",
+            "admin"
+          ],
+          "description": "Role of the user"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name"
+        },
+        "district": {
+          "type": "string",
+          "description": "Assigned district (e.g., for filtering outbreaks)"
+        }
+      },
+      "required": [
+        "uid",
+        "role",
+        "name"
+      ]
+    },
+    "TriageRecord": {
+      "title": "TriageRecord",
+      "description": "A clinical triage record logged by a CHV.",
+      "type": "object",
+      "properties": {
+        "patientAgeMonths": {
+          "type": "number",
+          "description": "Age of the patient in months"
+        },
+        "temperature": {
+          "type": "number",
+          "description": "Body temperature in Celsius"
+        },
+        "breathingRate": {
+          "type": "number",
+          "description": "Breaths per minute"
+        },
+        "durationDays": {
+          "type": "number",
+          "description": "Duration of illness in days"
+        },
+        "symptoms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of reported symptoms"
+        },
+        "visionMalnutritionFlag": {
+          "type": "boolean",
+          "description": "True if computer vision detected physical signs of wasting/malnutrition"
+        },
+        "triageLevel": {
+          "type": "string",
+          "enum": [
+            "CRITICAL",
+            "MODERATE",
+            "MONITOR"
+          ]
+        },
+        "primarySuspect": {
+          "type": "string",
+          "enum": [
+            "Malaria",
+            "Pneumonia",
+            "Malnutrition",
+            "Unknown/Other"
+          ]
+        },
+        "confidenceScore": {
+          "type": "number",
+          "description": "AI confidence score 0-100"
+        },
+        "chvActionRequired": {
+          "type": "string",
+          "description": "Actionable instruction for the volunteer"
+        },
+        "outbreakAlertFlag": {
+          "type": "boolean",
+          "description": "True if symptoms suggest a highly communicable or environmental outbreak"
+        },
+        "chvId": {
+          "type": "string",
+          "description": "UID of the CHV who logged the record"
+        },
+        "district": {
+          "type": "string",
+          "description": "District where the record was logged"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the record was created"
+        }
+      },
+      "required": [
+        "patientAgeMonths",
+        "temperature",
+        "breathingRate",
+        "durationDays",
+        "symptoms",
+        "visionMalnutritionFlag",
+        "triageLevel",
+        "primarySuspect",
+        "confidenceScore",
+        "chvActionRequired",
+        "outbreakAlertFlag",
+        "chvId",
+        "district",
+        "timestamp"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Stores user profiles and roles."
+    },
+    "/triage_records/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/TriageRecord"
+      },
+      "description": "Stores clinical triage records."
+    }
+  }
+}
